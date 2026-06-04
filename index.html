@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>이예슬 ✦ 분양기획 포트폴리오 (큐트)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --cream: #eef6ff;
+    --cream-2: #e3f0ff;
+    --pink: #bfe0ff;
+    --pink-deep: #4f9fe8;
+    --blue: #a3d8ff;
+    --blue-deep: #5aa9f0;
+    --mint: #cdeaff;
+    --lemon: #dceeff;
+    --lav: #aec6ff;
+    --ink: #2f3b5c;
+    --ink-soft: #6b7795;
+    --outline: #2a3450;
+    --jua: "Jua", sans-serif;
+    --gaegu: "Gaegu", cursive;
+    --fred: "Fredoka", sans-serif;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sh: 5px 5px 0 var(--outline);
+    --sh-sm: 3px 3px 0 var(--outline);
+    --maxw: 1120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(90,169,240,0.26), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(163,216,255,0.34), transparent 36%),
+      radial-gradient(circle at 78% 82%, rgba(174,198,255,0.28), transparent 40%),
+      radial-gradient(circle at 20% 88%, rgba(120,190,245,0.24), transparent 40%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--pink-deep); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    background: var(--pink-deep); color: #fff;
+    border-bottom: 3px solid var(--outline);
+    overflow: hidden; white-space: nowrap;
+    height: 40px; display: flex; align-items: center;
+  }
+  .marquee .track { display: inline-flex; flex-shrink: 0; animation: scroll-x 26s linear infinite; }
+  .marquee span {
+    font-family: var(--fred); font-weight: 600; font-size: 14px; letter-spacing: 0.04em;
+    padding: 0 18px; text-shadow: 1.5px 1.5px 0 rgba(67,52,79,0.55);
+  }
+  @keyframes scroll-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .marquee .track { animation: none; } }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 290;
+    width: calc(100% - 32px); max-width: 940px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 3px solid var(--outline); border-radius: 100px;
+    padding: 9px 10px 9px 22px; box-shadow: var(--sh);
+  }
+  .nav-name { font-family: var(--jua); font-size: 20px; color: var(--ink); white-space: nowrap; }
+  .nav-name .star { color: var(--pink-deep); }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a {
+    font-family: var(--fred); font-weight: 600; font-size: 13.5px; letter-spacing: 0.02em;
+    color: var(--ink); padding: 8px 15px; border-radius: 100px; white-space: nowrap;
+    border: 2px solid transparent; transition: background .2s, border-color .2s, transform .12s;
+  }
+  .nav-links a:hover { background: var(--lemon); border-color: var(--outline); transform: translateY(-1px); }
+
+  /* ---------- buttons / chips ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--fred); font-weight: 600; font-size: 13px;
+    background: #fff; border: 2.5px solid var(--outline); border-radius: 100px;
+    padding: 7px 15px; box-shadow: var(--sh-sm);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+    font-family: var(--jua); font-size: 17px; color: var(--ink);
+    background: var(--lemon); border: 3px solid var(--outline); border-radius: 100px;
+    padding: 13px 26px; box-shadow: var(--sh); transition: transform .14s, box-shadow .14s;
+  }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--outline); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--outline); }
+  .btn.pink { background: var(--pink); }
+  .btn.blue { background: var(--blue); }
+
+  /* sticker badge */
+  .sticker {
+    position: absolute; z-index: 5;
+    font-family: var(--jua); font-size: 13px; color: var(--ink); text-align: center;
+    background: #fff; border: 2.5px solid var(--outline); border-radius: 14px;
+    padding: 9px 13px; box-shadow: var(--sh-sm); line-height: 1.25;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding-top: 150px; padding-bottom: 70px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .hello { align-self: flex-start; margin-bottom: 22px; background: var(--mint); }
+  .hello .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pink-deep); box-shadow: 0 0 0 3px rgba(255,127,176,0.3); }
+  .hero h1 {
+    font-family: var(--jua); font-size: clamp(78px, 17vw, 220px); line-height: 0.9;
+    color: var(--ink); letter-spacing: -0.01em;
+    text-shadow: 5px 6px 0 var(--pink), 9px 10px 0 var(--outline);
+  }
+  .hero .latin {
+    font-family: var(--fred); font-weight: 700; font-size: clamp(15px, 1.8vw, 22px);
+    letter-spacing: 0.4em; text-transform: uppercase; color: var(--blue-deep);
+    margin-top: 26px; margin-left: 5px;
+  }
+  .hero .role { font-family: var(--jua); font-size: clamp(20px, 2.6vw, 30px); color: var(--ink); margin-top: 30px; }
+  .hero .role b { color: var(--pink-deep); }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .hero-chips .chip:nth-child(2n){ background: var(--cream-2); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 40px; }
+  .scroll-cue { font-family: var(--fred); font-weight: 600; font-size: 12px; letter-spacing: 0.2em; color: var(--ink-soft); }
+  .scroll-cue .arr { display: inline-block; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(5px);} }
+  .spin { display: inline-block; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){ .scroll-cue .arr, .spin { animation: none; } }
+
+  .hero .s1 { top: 130px; right: 6%; transform: rotate(8deg); background: var(--lemon); }
+  .hero .s2 { top: 46%; right: 9%; transform: rotate(-7deg); background: var(--lav); }
+  .hero .s3 { bottom: 12%; right: 16%; transform: rotate(5deg); background: var(--blue); }
+  .star-deco { position: absolute; color: var(--pink); font-size: 30px; z-index: 1; }
+
+  /* ---------- SECTION ---------- */
+  section.block { position: relative; padding: 90px 0; scroll-margin-top: 120px; }
+  .sec-head { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+  .sec-tag {
+    font-family: var(--fred); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--blue); color: var(--ink); border: 2.5px solid var(--outline); border-radius: 100px;
+    padding: 6px 14px; box-shadow: var(--sh-sm);
+  }
+  .sec-title { font-family: var(--jua); font-size: clamp(34px, 5vw, 58px); color: var(--ink); }
+  .sec-title .star { color: var(--pink-deep); }
+
+  /* ---------- WORK ---------- */
+  .work-list { display: flex; flex-direction: column; gap: 30px; }
+  .card {
+    background: #fff; border: 3px solid var(--outline); border-radius: 26px;
+    box-shadow: var(--sh); padding: 24px; display: grid; grid-template-columns: 1fr 340px; gap: 30px; align-items: center;
+    position: relative; transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--outline); }
+  .card:nth-child(3n+1) { background: var(--cream-2); }
+  .card:nth-child(3n+2) { background: #f1f9ff; }
+  .card:nth-child(3n+3) { background: #f3fff6; }
+  .card-num {
+    font-family: var(--fred); font-weight: 700; font-size: 13px; letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
+  }
+  .card-num .no { background: var(--ink); color: #fff; border-radius: 8px; padding: 3px 9px; }
+  .card-num .live { background: var(--mint); color: var(--ink); border: 2px solid var(--outline); border-radius: 100px; padding: 2px 11px; display: inline-flex; align-items: center; gap: 6px; }
+  .card-num .live .blink { width: 8px; height: 8px; border-radius: 50%; background: #2ec27e; animation: blink 1.3s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{ opacity: 1; } 50%{ opacity: .25; } }
+  .card h3 { font-family: var(--jua); font-size: clamp(24px, 3vw, 32px); color: var(--ink); line-height: 1.25; }
+  .card p { font-size: 15px; color: var(--ink-soft); margin-top: 10px; max-width: 480px; line-height: 1.7; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .card-tags span { font-family: var(--fred); font-weight: 600; font-size: 12px; background: #fff; border: 2px solid var(--outline); border-radius: 100px; padding: 4px 12px; }
+  .card-visit { margin-top: 20px; }
+  .card-visit .btn { font-size: 15px; padding: 10px 20px; }
+  .card-media {
+    width: 100%; aspect-ratio: 16/10; border: 3px solid var(--outline); border-radius: 18px; overflow: hidden;
+    background: #fff; box-shadow: var(--sh-sm); position: relative;
+  }
+  .card-media image-slot { width: 100%; height: 100%; display: block; }
+  .card-media .vid { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .card-media.app { aspect-ratio: auto; height: 420px; background: linear-gradient(160deg, var(--blue) 0%, var(--lav) 100%); display: grid; place-items: center; padding: 18px; }
+  .card-media.app img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; border-radius: 12px; }
+
+  /* ---------- ABOUT ---------- */
+  #about { }
+  .about-grid { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: start; }
+  .idcard {
+    background: #fff; border: 3px solid var(--outline); border-radius: 24px; box-shadow: var(--sh);
+    overflow: hidden; position: relative;
+  }
+  .idcard .topbar { background: var(--pink-deep); color: #fff; border-bottom: 3px solid var(--outline); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--fred); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; }
+  .idcard .topbar .no { background: #fff; color: var(--ink); border-radius: 8px; padding: 2px 9px; }
+  .idcard .photo-wrap { padding: 20px 20px 0; }
+  .idcard .photo { width: 100%; aspect-ratio: 1/1; border: 3px solid var(--outline); border-radius: 18px; overflow: hidden; background: var(--cream-2); box-shadow: var(--sh-sm); }
+  .idcard .photo image-slot { width: 100%; height: 100%; display: block; }
+  .idcard .id-body { padding: 18px 20px 22px; }
+  .idcard .id-name { font-family: var(--jua); font-size: 30px; color: var(--ink); }
+  .idcard .id-role { font-family: var(--fred); font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-deep); margin-top: 2px; }
+  .idcard .id-rows { margin-top: 16px; display: flex; flex-direction: column; gap: 0; border-top: 2px dashed var(--line, #e7d9e6); }
+  .idcard .id-row { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 11px 0; border-bottom: 2px dashed #ecdcea; align-items: baseline; }
+  .idcard .id-row .k { font-family: var(--fred); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .idcard .id-row .v { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .idcard .id-row .v small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+  .about-lead { font-family: var(--jua); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.4; color: var(--ink); }
+  .about-lead b { color: var(--pink-deep); }
+  .about-body { font-size: 15.5px; color: var(--ink-soft); margin-top: 20px; line-height: 1.9; max-width: 560px; }
+  .about-skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .about-skills .chip:nth-child(3n){ background: var(--mint); }
+  .about-skills .chip:nth-child(3n+1){ background: var(--blue); }
+  .about-skills .chip:nth-child(3n+2){ background: var(--lemon); }
+
+  /* ---------- GUESTBOOK ---------- */
+  #guestbook .gb-wrap { background: #fff; border: 3px solid var(--outline); border-radius: 26px; box-shadow: var(--sh); padding: 30px; }
+  .gb-intro { font-family: var(--gaegu); font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 20px; }
+  .gb-form { display: grid; grid-template-columns: 200px 1fr auto; gap: 12px; align-items: start; }
+  .gb-form input, .gb-form textarea {
+    font-family: var(--sans); font-size: 15px; color: var(--ink);
+    background: var(--cream); border: 2.5px solid var(--outline); border-radius: 14px; padding: 12px 15px; width: 100%;
+    transition: box-shadow .15s; resize: vertical;
+  }
+  .gb-form input:focus, .gb-form textarea:focus { outline: none; box-shadow: var(--sh-sm); }
+  .gb-form textarea { min-height: 46px; }
+  .gb-form .btn { font-size: 16px; padding: 12px 22px; white-space: nowrap; }
+  .gb-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .gb-empty { grid-column: 1 / -1; text-align: center; font-family: var(--gaegu); font-size: 20px; color: var(--ink-soft); padding: 24px; }
+  .gb-item { background: var(--cream-2); border: 2.5px solid var(--outline); border-radius: 18px; box-shadow: var(--sh-sm); padding: 16px 18px; position: relative; }
+  .gb-item:nth-child(3n){ background: #f1f9ff; }
+  .gb-item:nth-child(3n+1){ background: #f3fff6; }
+  .gb-item .gmsg { font-size: 15px; color: var(--ink); line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+  .gb-item .gmeta { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .gb-item .gav { width: 30px; height: 30px; border-radius: 50%; background: var(--pink); border: 2.5px solid var(--outline); display: grid; place-items: center; font-family: var(--jua); font-size: 14px; color: var(--ink); flex-shrink: 0; }
+  .gb-item .gwho { font-family: var(--jua); font-size: 15px; color: var(--ink); }
+  .gb-item .gwhen { font-size: 12px; color: var(--ink-soft); margin-left: auto; }
+  .gb-item .gdel { position: absolute; top: 12px; right: 14px; font-size: 13px; color: var(--ink-soft); cursor: pointer; opacity: 0; transition: opacity .2s, color .2s; }
+  .gb-item:hover .gdel { opacity: 1; }
+  .gb-item .gdel:hover { color: var(--pink-deep); }
+
+  /* ---------- STICKER STRIP / FOOTER ---------- */
+  .strip { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 30px 0 10px; }
+  .strip .sticker { position: static; }
+  .strip .sticker:nth-child(1){ background: var(--lemon); transform: rotate(-4deg); }
+  .strip .sticker:nth-child(2){ background: var(--blue); transform: rotate(3deg); }
+  .strip .sticker:nth-child(3){ background: var(--pink); transform: rotate(-2deg); }
+  .strip .sticker:nth-child(4){ background: var(--mint); transform: rotate(4deg); }
+  .strip .sticker:nth-child(5){ background: var(--lav); transform: rotate(-3deg); }
+
+  footer { text-align: center; padding: 30px 0 70px; }
+  footer .copy { font-family: var(--fred); font-weight: 500; font-size: 13px; color: var(--ink-soft); letter-spacing: 0.04em; }
+  footer .copy .star { color: var(--pink-deep); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(24px) rotate(-1deg); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  @media (prefers-reduced-motion: reduce){ .reveal { opacity: 1; transform: none; } }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .card { grid-template-columns: 1fr; gap: 20px; }
+    .card-media { order: -1; }
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .idcard { max-width: 380px; }
+    .gb-form { grid-template-columns: 1fr; }
+    .gb-list { grid-template-columns: 1fr; }
+    .hero .s1, .hero .s2, .hero .s3 { display: none; }
+    .nav-links a.hide-sm { display: none; }
+  }
+  @media (max-width: 520px) {
+    .nav-name { font-size: 17px; }
+    .nav-links { gap: 2px; }
+    .nav-links a { padding: 7px 10px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>★ OPEN TO WORK ★</span><span>함께 일해요 ✦</span><span>분양기획 PLANNER</span><span>공공데이터 · VOC 분석 ★</span><span>데이터로 부동산을 그려요 ✦</span><span>LEE YESEUL ★</span>
+      <span>★ OPEN TO WORK ★</span><span>함께 일해요 ✦</span><span>분양기획 PLANNER</span><span>공공데이터 · VOC 분석 ★</span><span>데이터로 부동산을 그려요 ✦</span><span>LEE YESEUL ★</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-name">이예슬<span class="star">✦</span></a>
+    <div class="nav-links">
+      <a href="#home" class="hide-sm">홈 HOME</a>
+      <a href="#work">작업 WORK</a>
+      <a href="#about">소개 ABOUT</a>
+      <a href="#guestbook">방명록</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero wrap" id="home" data-screen-label="홈">
+    <div class="sticker s1">★ 신입 ★<br />NEW</div>
+    <div class="sticker s2">공인중개사<br />자격 보유 ✓</div>
+    <div class="star-deco" style="top:120px; left:2%;">✦</div>
+    <div class="star-deco" style="bottom:24%; left:1%; font-size:22px;">★</div>
+
+    <div class="chip hello reveal"><span class="dot"></span>HELLO 안녕하세요 <span class="spin">✦</span></div>
+    <h1 class="reveal d1">이예슬</h1>
+    <div class="latin reveal d1">Lee Yeseul</div>
+    <p class="role reveal d2">부동산을 <b>데이터로 기획</b>하는<br />공인중개사 · 분양기획자</p>
+    <div class="hero-chips reveal d2">
+      <span class="chip">공인중개사</span>
+      <span class="chip">분양기획</span>
+      <span class="chip">공공데이터</span>
+      <span class="chip">Data Viz</span>
+      <span class="chip">AI 자동화</span>
+    </div>
+    <div class="hero-cta reveal d2">
+      <a href="#work" class="btn pink">작업 보기 <span>↓</span></a>
+      <span class="scroll-cue">SCROLL <span class="arr">↓</span></span>
+    </div>
+  </header>
+
+  <!-- WORK -->
+  <section class="block wrap" id="work" data-screen-label="작업">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Projects · 04</span>
+      <h2 class="sec-title">작업 <span class="star">/</span> WORK</h2>
+    </div>
+    <div class="work-list">
+
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="card-num"><span class="no">01</span><span class="live"><span class="blink"></span>LIVE</span></div>
+          <h3>청약 당첨 통계 대시보드</h3>
+          <p>공공데이터포털 API를 연동해 청약 당첨 통계를 연령·지역·기간별로 집계하고 시각화한 대시보드. 분양 기획을 위한 시장 수요를 데이터로 읽어내요.</p>
+          <div class="card-tags"><span>공공데이터포털</span><span>실시간</span><span>Data Viz</span></div>
+          <div class="card-visit"><a class="btn blue" href="https://i-15ld.vercel.app/winners?tab=age&statDe=202512&page=1" target="_blank" rel="noopener">VISIT ↗</a></div>
+        </div>
+        <div class="card-media"><image-slot id="cute-proj1" fit="cover" placeholder="대시보드 스크린샷을 끌어다 놓으세요 ✦"></image-slot></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="card-num"><span class="no">02</span><span class="live"><span class="blink"></span>LIVE</span></div>
+          <h3>VOC 수집·분석 대시보드</h3>
+          <p>Google Workspace(GWS) 메일을 연동해 고객 VOC를 자동으로 수집·분류·분석하는 대시보드. 흩어진 고객의 목소리를 한곳에 모아 인사이트로 정리해요.</p>
+          <div class="card-tags"><span>Google Workspace</span><span>VOC</span><span>분석</span></div>
+          <div class="card-visit"><a class="btn blue" href="https://mail-dashboard-yw72.vercel.app" target="_blank" rel="noopener">VISIT ↗</a></div>
+        </div>
+        <div class="card-media"><image-slot id="cute-proj2" fit="cover" placeholder="대시보드 스크린샷을 끌어다 놓으세요 ✦"></image-slot></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="card-num"><span class="no">03</span><span class="live" style="background:var(--lav);"><span class="blink" style="background:#3f7fd6;"></span>VIDEO</span></div>
+          <h3>AI 정보 영상 자동화</h3>
+          <p>부동산 정보 콘텐츠를 자동으로 영상화하는 프로젝트. 반복되는 정보 영상 제작 과정을 AI 파이프라인으로 자동화해요. 오른쪽에서 샘플을 바로 볼 수 있어요!</p>
+          <div class="card-tags"><span>AI 자동화</span><span>영상 생성</span><span>콘텐츠</span></div>
+          <div class="card-visit"><a class="btn blue" href="https://drive.google.com/file/d/1PAIHRHNfj5c4zoHFAE4eUAKQaPDDY01m/view" target="_blank" rel="noopener">Google Drive ↗</a></div>
+        </div>
+        <div class="card-media"><iframe class="vid" src="https://drive.google.com/file/d/1PAIHRHNfj5c4zoHFAE4eUAKQaPDDY01m/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="card-num"><span class="no">04</span><span class="live" style="background:var(--lemon);"><span class="blink" style="background:#3f7fd6;"></span>DESIGN</span></div>
+          <h3>부동산 신고센터 앱 UI</h3>
+          <p>부동산 거래질서 교란행위 신고센터 모바일 앱 화면 디자인. 주요 서비스 바로가기·공지·신고 흐름을 한눈에 들어오도록 구성한 UI 시안이에요.</p>
+          <div class="card-tags"><span>UI 디자인</span><span>모바일 앱</span><span>프로토타입</span></div>
+        </div>
+        <div class="card-media app"><img src="assets/in/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-06-04%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%202.20.05.png" alt="부동산 신고센터 앱 UI 디자인 화면" /></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block wrap" id="about" data-screen-label="소개">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--pink);">About Me · 소개</span>
+      <h2 class="sec-title">소개 <span class="star">✦</span> ABOUT</h2>
+    </div>
+    <div class="about-grid">
+      <div class="idcard reveal">
+        <div class="topbar"><span>★ ID CARD</span><span class="no">No. 00</span></div>
+        <div class="id-body" style="padding-top:22px;">
+          <div class="id-name">이예슬</div>
+          <div class="id-role">Lee Yeseul · Planner</div>
+          <div class="id-rows">
+            <div class="id-row"><span class="k">소속</span><span class="v">태복플래닝<small>분양기획</small></span></div>
+            <div class="id-row"><span class="k">직무</span><span class="v">분양기획자<small>공인중개사</small></span></div>
+            <div class="id-row"><span class="k">학력</span><span class="v">부동산학 학사<small>부동산학과 졸업</small></span></div>
+            <div class="id-row"><span class="k">출생</span><span class="v">2000년<small>신입 · Entry-level</small></span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="about-lead reveal">안녕하세요,<br />부동산을 <b>데이터로 그리는</b><br />이예슬입니다 ✦</p>
+        <p class="about-body reveal d1">부동산학을 전공하고 공인중개사 자격을 갖춘 분양기획자예요. 현장의 감각에 데이터와 자동화를 더해, 더 빠르고 정확한 분양 기획을 만들어요. 공공데이터를 분석하고, 흩어진 VOC를 한곳에 모으고, 반복되는 콘텐츠 제작을 AI로 자동화하며 기획의 근거를 직접 만들어 왔어요.</p>
+        <div class="about-skills reveal d1">
+          <span class="chip">공인중개사</span>
+          <span class="chip">분양기획</span>
+          <span class="chip">공공데이터 분석</span>
+          <span class="chip">대시보드 설계</span>
+          <span class="chip">VOC 분석</span>
+          <span class="chip">AI 콘텐츠 자동화</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="block wrap" id="guestbook" data-screen-label="방명록">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--mint);">Guestbook</span>
+      <h2 class="sec-title">방명록 <span class="star">✎</span></h2>
+    </div>
+    <div class="gb-wrap reveal">
+      <p class="gb-intro">한 마디 남겨주세요! 같이 일하고 싶으시면 언제든 환영이에요 ✦</p>
+      <form id="gbForm" class="gb-form">
+        <input id="gbName" type="text" maxlength="20" placeholder="이름" required />
+        <textarea id="gbMsg" maxlength="300" placeholder="응원과 피드백을 남겨주세요!" required></textarea>
+        <button type="submit" class="btn">남기기 ✎</button>
+      </form>
+      <div class="gb-list" id="gbList"></div>
+    </div>
+  </section>
+
+  <!-- STICKER STRIP + FOOTER -->
+  <div class="wrap">
+    <div class="strip reveal">
+      <div class="sticker">Best viewed<br />with a smile ☻</div>
+      <div class="sticker">Made with<br />✦ &amp; 데이터</div>
+      <div class="sticker">함께 일해요<br />✦ 환영 ✦</div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap"><p class="copy">© 2026 이예슬 <span class="star">✦</span> LEE YESEUL <span class="star">✦</span> 분양기획 포트폴리오</p></div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script>
+  // reveal
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // guestbook
+  (function () {
+    const KEY = 'yeseul_guestbook_cute_v1';
+    const form = document.getElementById('gbForm');
+    const nameEl = document.getElementById('gbName');
+    const msgEl = document.getElementById('gbMsg');
+    const listEl = document.getElementById('gbList');
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const when = (ts) => { const d=new Date(ts), diff=(Date.now()-ts)/1000;
+      if (diff<60) return '방금 전'; if (diff<3600) return Math.floor(diff/60)+'분 전';
+      if (diff<86400) return Math.floor(diff/3600)+'시간 전';
+      return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; };
+    function render() {
+      const data = load();
+      if (!data.length) { listEl.innerHTML = '<div class="gb-empty">첫 메시지를 남겨주세요 ✦</div>'; return; }
+      listEl.innerHTML = data.map((it) => `
+        <div class="gb-item">
+          <div class="gmsg">${esc(it.msg)}</div>
+          <div class="gmeta">
+            <span class="gav">${esc((it.name.trim()[0]||'?'))}</span>
+            <span class="gwho">${esc(it.name)}</span>
+            <span class="gwhen">${when(it.ts)}</span>
+          </div>
+          <span class="gdel" data-id="${it.id}">✕</span>
+        </div>`).join('');
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = nameEl.value.trim(), msg = msgEl.value.trim();
+      if (!name || !msg) return;
+      const data = load();
+      data.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), name, msg, ts: Date.now() });
+      save(data); form.reset(); render();
+    });
+    listEl.addEventListener('click', (e) => {
+      const del = e.target.closest('.gdel'); if (!del) return;
+      if (!confirm('이 글을 삭제할까요?')) return;
+      save(load().filter((it) => it.id !== del.dataset.id)); render();
+    });
+    render();
+  })();
+</script>
+</body>
+</html>
